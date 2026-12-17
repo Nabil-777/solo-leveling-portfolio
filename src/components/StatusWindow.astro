@@ -1,0 +1,328 @@
+---
+import { HUNTER } from '../data/hunter';
+---
+
+<div class="status-stage">
+  <aside class="sys-window status-card" data-tilt data-base-rx="3" data-base-ry="-8">
+    <div class="status-scanline" aria-hidden="true"></div>
+
+    <div class="status-head">
+      <span class="status-title">[ STATUS ]</span>
+      <span class="rank-badge">RANK · {HUNTER.rank}</span>
+    </div>
+
+    <div class="status-profile">
+      <div class="portrait-box">
+        <img
+          src="/assets/hunter-portrait.png"
+          alt="Nabil Baghoughi — S-Rank Shadow Full-Stack Architect"
+          class="portrait-img"
+        />
+        <span class="portrait-tag">ID {HUNTER.id}</span>
+      </div>
+
+      <dl class="identity-grid">
+        <div>
+          <dt>Hunter</dt>
+          <dd class="id-main">{HUNTER.name}</dd>
+        </div>
+        <div>
+          <dt>Job Class</dt>
+          <dd class="id-violet">{HUNTER.jobClass}</dd>
+        </div>
+        <div>
+          <dt>Title</dt>
+          <dd class="id-cyan">{HUNTER.title}</dd>
+        </div>
+        <div>
+          <dt>Guild</dt>
+          <dd class="id-emerald">{HUNTER.guild}</dd>
+        </div>
+        <div>
+          <dt>Base</dt>
+          <dd>{HUNTER.location}</dd>
+        </div>
+      </dl>
+    </div>
+
+    <div class="status-divider" aria-hidden="true"></div>
+
+    <div class="bars-wrap">
+      <div class="mana-bar">
+        <div class="mana-label">
+          <span class="bar-hp">HP · PRODUCTION STABILITY</span>
+          <strong>100% · ZERO REGRESSIONS</strong>
+        </div>
+        <div class="bar-track">
+          <div class="bar-fill fill-hp" style="width: 100%"></div>
+        </div>
+      </div>
+
+      <div class="mana-bar">
+        <div class="mana-label">
+          <span class="bar-mp">MP · AUTOMATED TEST MANA</span>
+          <strong>193 / 193 PASSING</strong>
+        </div>
+        <div class="bar-track">
+          <div class="bar-fill fill-mp" style="width: 98%"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="counters-row">
+      {HUNTER.counters.map((c) => (
+        <div class="counter-box" style={`--c-accent: ${c.accent}`}>
+          <strong>{c.value}</strong>
+          <span>{c.label}</span>
+        </div>
+      ))}
+    </div>
+
+    <p class="system-whisper">
+      “The System has selected you as Architect of the next production raid.”
+    </p>
+  </aside>
+</div>
+
+<style>
+  .status-stage {
+    perspective: 1350px;
+  }
+
+  .status-card {
+    padding: 22px 24px;
+    transform: rotateX(3deg) rotateY(-8deg);
+    transform-style: preserve-3d;
+    transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.35s ease, box-shadow 0.35s ease;
+    overflow: hidden;
+  }
+
+  .status-scanline {
+    position: absolute;
+    inset: 0;
+    background: repeating-linear-gradient(
+      180deg,
+      rgba(56, 189, 248, 0.03) 0px,
+      rgba(56, 189, 248, 0.03) 1px,
+      transparent 1px,
+      transparent 4px
+    );
+    pointer-events: none;
+  }
+
+  .status-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 16px;
+  }
+
+  .status-title {
+    font-family: var(--font-display);
+    font-weight: 900;
+    font-size: 1.45rem;
+    letter-spacing: 0.16em;
+    color: var(--hud-primary);
+    text-shadow: 0 0 18px var(--hud-glow);
+  }
+
+  .rank-badge {
+    padding: 5px 12px;
+    border-radius: 4px;
+    font-family: var(--font-mono);
+    font-size: 0.74rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    color: var(--rank-gold);
+    background: rgba(245, 196, 81, 0.14);
+    border: 1px solid rgba(245, 196, 81, 0.72);
+    box-shadow: 0 0 16px rgba(245, 196, 81, 0.24);
+  }
+
+  .status-profile {
+    display: grid;
+    grid-template-columns: 168px 1fr;
+    gap: 18px;
+    align-items: center;
+  }
+
+  .portrait-box {
+    position: relative;
+    border-radius: 8px;
+    overflow: hidden;
+    border: 1.5px solid rgba(139, 92, 246, 0.75);
+    box-shadow: 0 0 26px rgba(139, 92, 246, 0.35);
+    aspect-ratio: 1 / 1.08;
+    background: #050814;
+  }
+
+  .portrait-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+
+  .portrait-tag {
+    position: absolute;
+    left: 6px;
+    bottom: 6px;
+    padding: 2px 7px;
+    border-radius: 3px;
+    font-family: var(--font-mono);
+    font-size: 0.6rem;
+    font-weight: 700;
+    background: rgba(4, 6, 14, 0.82);
+    border: 1px solid rgba(56, 189, 248, 0.5);
+    color: #bae6fd;
+  }
+
+  .identity-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .identity-grid dt {
+    font-family: var(--font-mono);
+    font-size: 0.62rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: #64748b;
+  }
+
+  .identity-grid dd {
+    font-family: var(--font-hud);
+    font-weight: 700;
+    font-size: 0.9rem;
+    color: var(--text-soft);
+  }
+
+  .id-main {
+    color: var(--text-hud) !important;
+    font-size: 1rem !important;
+  }
+
+  .id-violet {
+    color: #c084fc !important;
+  }
+
+  .id-cyan {
+    color: #38bdf8 !important;
+  }
+
+  .id-emerald {
+    color: #34d399 !important;
+  }
+
+  .status-divider {
+    height: 1px;
+    margin: 16px 0;
+    background: linear-gradient(90deg, var(--hud-primary), transparent);
+    opacity: 0.45;
+  }
+
+  .bars-wrap {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .mana-label {
+    display: flex;
+    justify-content: space-between;
+    gap: 8px;
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    margin-bottom: 5px;
+  }
+
+  .bar-hp {
+    color: #38bdf8;
+    font-weight: 700;
+  }
+
+  .bar-mp {
+    color: #c084fc;
+    font-weight: 700;
+  }
+
+  .mana-label strong {
+    color: var(--text-hud);
+  }
+
+  .bar-track {
+    height: 8px;
+    border-radius: 999px;
+    background: #121c34;
+    overflow: hidden;
+  }
+
+  .bar-fill {
+    height: 100%;
+    border-radius: 999px;
+  }
+
+  .fill-hp {
+    background: linear-gradient(90deg, #0284c7, #38bdf8, #67e8f9);
+    box-shadow: 0 0 12px rgba(56, 189, 248, 0.7);
+  }
+
+  .fill-mp {
+    background: linear-gradient(90deg, #7c3aed, #a855f7, #d8b4fe);
+    box-shadow: 0 0 12px rgba(168, 85, 247, 0.7);
+  }
+
+  .counters-row {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    margin-top: 16px;
+  }
+
+  .counter-box {
+    text-align: center;
+    padding: 10px 8px;
+    border-radius: 6px;
+    background: rgba(4, 8, 20, 0.8);
+    border: 1px solid color-mix(in srgb, var(--c-accent) 40%, transparent);
+  }
+
+  .counter-box strong {
+    display: block;
+    font-family: var(--font-display);
+    font-weight: 900;
+    font-size: 1.3rem;
+    color: var(--c-accent);
+  }
+
+  .counter-box span {
+    display: block;
+    margin-top: 2px;
+    font-family: var(--font-mono);
+    font-size: 0.58rem;
+    letter-spacing: 0.05em;
+    color: var(--text-muted);
+  }
+
+  .system-whisper {
+    margin-top: 14px;
+    text-align: center;
+    font-family: var(--font-mono);
+    font-size: 0.66rem;
+    color: #64748b;
+  }
+
+  @media (max-width: 560px) {
+    .status-profile {
+      grid-template-columns: 1fr;
+    }
+    .portrait-box {
+      max-width: 190px;
+      margin: 0 auto;
+    }
+    .status-card {
+      transform: none;
+    }
+  }
+</style>

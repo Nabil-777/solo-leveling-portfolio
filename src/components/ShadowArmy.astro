@@ -1,0 +1,156 @@
+---
+import { SHADOW_ARMY } from '../data/hunter';
+---
+
+<section id="shadows" class="section-block" aria-labelledby="shadows-title">
+  <p class="section-kicker">[ SHADOW EXTRACTION :: ARISE ]</p>
+  <h2 id="shadows-title" class="section-heading">Extracted Shadows · Engineering Projects</h2>
+  <p class="section-sub">
+    Four production and low-level systems forged across Multi-LLM AI orchestration, real-time WebSockets, TLS Docker stacks, and non-blocking C++98 networking.
+  </p>
+
+  <div class="shadow-grid">
+    {SHADOW_ARMY.map((s) => (
+      <article class="sys-window shadow-card" style={`--s-accent: ${s.accent}`}>
+        <div class="shadow-head">
+          <span class="shadow-grade">[ {s.grade} · {s.codename} ]</span>
+          {s.liveUrl && (
+            <a href={s.liveUrl} target="_blank" rel="noopener noreferrer" class="shadow-live">
+              Live Portal
+            </a>
+          )}
+        </div>
+
+        <h3 class="shadow-name">{s.title}</h3>
+        <p class="shadow-sub">{s.subtitle}</p>
+        <p class="shadow-metric">{s.metric}</p>
+        <p class="shadow-desc">{s.description}</p>
+
+        <ul class="shadow-details">
+          {s.details.map((d) => (
+            <li>{d}</li>
+          ))}
+        </ul>
+
+        <div class="chip-row">
+          {s.stack.map((tech) => (
+            <span class="sys-chip" style={`--chip-accent: ${s.accent}`}>{tech}</span>
+          ))}
+        </div>
+      </article>
+    ))}
+  </div>
+</section>
+
+<style>
+  .shadow-grid {
+    margin-top: 28px;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 22px;
+  }
+
+  .shadow-card {
+    padding: 24px 26px;
+    background: linear-gradient(155deg, rgba(11, 18, 40, 0.94) 0%, rgba(16, 10, 36, 0.94) 100%);
+    border-color: color-mix(in srgb, var(--s-accent) 48%, transparent);
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.28s ease, box-shadow 0.28s ease;
+  }
+
+  .shadow-card::before,
+  .shadow-card::after {
+    border-color: var(--s-accent);
+  }
+
+  .shadow-card:hover {
+    transform: translateY(-4px);
+    border-color: var(--s-accent);
+    box-shadow:
+      0 24px 60px rgba(0, 0, 0, 0.72),
+      0 0 32px color-mix(in srgb, var(--s-accent) 26%, transparent);
+  }
+
+  .shadow-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 10px;
+  }
+
+  .shadow-grade {
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--s-accent);
+  }
+
+  .shadow-live {
+    padding: 4px 11px;
+    border-radius: 4px;
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    font-weight: 700;
+    text-decoration: none;
+    color: #090514;
+    background: linear-gradient(135deg, #c084fc, #38bdf8);
+  }
+
+  .shadow-name {
+    font-family: var(--font-display);
+    font-weight: 900;
+    font-size: 1.42rem;
+    letter-spacing: 0.04em;
+    color: var(--text-hud);
+  }
+
+  .shadow-sub {
+    font-size: 0.88rem;
+    font-weight: 600;
+    color: #e2e8f0;
+    margin-top: 2px;
+  }
+
+  .shadow-metric {
+    font-family: var(--font-mono);
+    font-size: 0.73rem;
+    color: var(--s-accent);
+    margin-top: 6px;
+  }
+
+  .shadow-desc {
+    margin-top: 10px;
+    font-size: 0.88rem;
+    line-height: 1.54;
+    color: var(--text-soft);
+  }
+
+  .shadow-details {
+    margin-top: 10px;
+    padding-left: 17px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    font-size: 0.81rem;
+    line-height: 1.48;
+    color: var(--text-muted);
+  }
+
+  .chip-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+    margin-top: auto;
+    padding-top: 16px;
+  }
+
+  @media (max-width: 900px) {
+    .shadow-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

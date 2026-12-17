@@ -1,0 +1,287 @@
+:root {
+  --void: #04060e;
+  --window-bg: rgba(8, 14, 30, 0.86);
+  --panel-bg: rgba(10, 18, 38, 0.9);
+  --system: #38bdf8;
+  --system-soft: #bae6fd;
+  --monarch: #8b5cf6;
+  --monarch-bright: #c084fc;
+  --rank-gold: #f5c451;
+  --text-hud: #f0f6ff;
+  --text-soft: #cbd5e1;
+  --text-muted: #94a3b8;
+
+  /* Dynamic polarity variables swapped by [ ARISE MODE ] */
+  --hud-primary: var(--system);
+  --hud-glow: rgba(56, 189, 248, 0.28);
+  --hud-border: rgba(56, 189, 248, 0.42);
+
+  --font-display: 'Cinzel', Georgia, serif;
+  --font-hud: 'Space Grotesk', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+  --font-body: 'Plus Jakarta Sans', system-ui, sans-serif;
+}
+
+body.arise-mode {
+  --hud-primary: var(--monarch-bright);
+  --hud-glow: rgba(168, 85, 247, 0.36);
+  --hud-border: rgba(168, 85, 247, 0.58);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  background: var(--void);
+  color: var(--text-hud);
+  font-family: var(--font-body);
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+}
+
+body {
+  min-height: 100vh;
+  background:
+    radial-gradient(circle at 78% 12%, rgba(139, 92, 246, 0.18) 0%, transparent 42%),
+    radial-gradient(circle at 18% 24%, rgba(56, 189, 248, 0.12) 0%, transparent 38%),
+    linear-gradient(180deg, #04060e 0%, #050914 50%, #070514 100%);
+  overflow-x: hidden;
+  transition: background 0.6s ease;
+}
+
+body.arise-mode {
+  background:
+    radial-gradient(circle at 50% 10%, rgba(139, 92, 246, 0.3) 0%, transparent 48%),
+    radial-gradient(circle at 82% 55%, rgba(168, 85, 247, 0.18) 0%, transparent 45%),
+    linear-gradient(180deg, #060312 0%, #0b051f 55%, #04030c 100%);
+}
+
+/* Main Container */
+.shell {
+  position: relative;
+  z-index: 2;
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 28px;
+}
+
+/* Solo Leveling System Holographic Window Base */
+.sys-window {
+  position: relative;
+  background: var(--window-bg);
+  border: 1px solid var(--hud-border);
+  border-radius: 10px;
+  backdrop-filter: blur(14px);
+  box-shadow:
+    0 20px 60px rgba(0, 0, 0, 0.65),
+    0 0 32px var(--hud-glow);
+  transition: border-color 0.35s ease, box-shadow 0.35s ease;
+}
+
+/* Signature Solo Leveling Glowing L-Bracket Reticles */
+.sys-window::before,
+.sys-window::after {
+  content: '';
+  position: absolute;
+  width: 18px;
+  height: 18px;
+  pointer-events: none;
+  border-color: var(--hud-primary);
+  border-style: solid;
+  transition: border-color 0.35s ease;
+}
+
+.sys-window::before {
+  top: -1px;
+  left: -1px;
+  border-width: 2px 0 0 2px;
+  border-top-left-radius: 8px;
+}
+
+.sys-window::after {
+  bottom: -1px;
+  right: -1px;
+  border-width: 0 2px 2px 0;
+  border-bottom-right-radius: 8px;
+}
+
+/* Top Sticky System HUD Navigation */
+.hud-nav {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: rgba(4, 7, 16, 0.84);
+  backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--hud-border);
+  transition: border-color 0.35s ease;
+}
+
+.hud-nav-inner {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 14px 28px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.hud-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  color: var(--hud-primary);
+  text-decoration: none;
+}
+
+.hud-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--hud-primary);
+  box-shadow: 0 0 12px var(--hud-primary);
+}
+
+.hud-links {
+  display: flex;
+  align-items: center;
+  gap: 26px;
+}
+
+.hud-links a {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  color: var(--text-soft);
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.hud-links a:hover,
+.hud-links a:focus-visible {
+  color: var(--hud-primary);
+  outline: none;
+}
+
+.arise-toggle {
+  appearance: none;
+  cursor: pointer;
+  padding: 8px 15px;
+  border-radius: 5px;
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  color: #e9d5ff;
+  background: rgba(139, 92, 246, 0.18);
+  border: 1px solid rgba(168, 85, 247, 0.7);
+  box-shadow: 0 0 18px rgba(139, 92, 246, 0.25);
+  transition: all 0.25s ease;
+}
+
+.arise-toggle:hover,
+.arise-toggle:focus-visible {
+  background: rgba(139, 92, 246, 0.34);
+  box-shadow: 0 0 28px rgba(168, 85, 247, 0.55);
+  outline: none;
+}
+
+body.arise-mode .arise-toggle {
+  background: linear-gradient(135deg, #7c3aed, #a855f7);
+  color: #ffffff;
+  border-color: #e9d5ff;
+  box-shadow: 0 0 32px rgba(168, 85, 247, 0.7);
+}
+
+/* Section Headers */
+.section-block {
+  padding: 76px 0 12px;
+}
+
+.section-kicker {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  color: var(--hud-primary);
+  margin-bottom: 8px;
+}
+
+.section-heading {
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: clamp(1.7rem, 3.2vw, 2.4rem);
+  letter-spacing: 0.06em;
+  color: var(--text-hud);
+}
+
+.section-sub {
+  margin-top: 8px;
+  max-width: 68ch;
+  font-size: 0.94rem;
+  line-height: 1.55;
+  color: var(--text-muted);
+}
+
+/* Reusable Skill Chip */
+.sys-chip {
+  display: inline-flex;
+  align-items: center;
+  padding: 5px 10px;
+  border-radius: 4px;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 500;
+  color: #e2e8f0;
+  background: color-mix(in srgb, var(--chip-accent, #38bdf8) 12%, transparent);
+  border: 1px solid color-mix(in srgb, var(--chip-accent, #38bdf8) 45%, transparent);
+}
+
+/* ARISE Full-Screen Pulse Notification Toast */
+.arise-toast {
+  position: fixed;
+  top: 78px;
+  left: 50%;
+  transform: translate(-50%, -14px);
+  z-index: 80;
+  padding: 10px 22px;
+  border-radius: 6px;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  background: rgba(15, 7, 34, 0.94);
+  border: 1px solid rgba(192, 132, 252, 0.8);
+  color: #f3e8ff;
+  box-shadow: 0 0 34px rgba(168, 85, 247, 0.6);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+.arise-toast.show {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+@media (max-width: 900px) {
+  .hud-links {
+    display: none;
+  }
+  .shell {
+    padding: 0 18px;
+  }
+  .hud-nav-inner {
+    padding: 12px 18px;
+  }
+}

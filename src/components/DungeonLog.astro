@@ -1,0 +1,156 @@
+---
+import { DUNGEONS } from '../data/hunter';
+---
+
+<section id="dungeons" class="section-block" aria-labelledby="dungeons-title">
+  <p class="section-kicker">[ QUEST LOG :: CLEARED GATES ]</p>
+  <h2 id="dungeons-title" class="section-heading">Dungeon Chronicles · Experience &amp; Education</h2>
+  <p class="section-sub">
+    Verified enterprise SaaS raids, the 1337 / 42 Network systems crucible, and university mathematical foundations.
+  </p>
+
+  <div class="dungeon-timeline">
+    {DUNGEONS.map((d) => (
+      <article class="sys-window dungeon-card" style={`--gate-accent: ${d.accent}`}>
+        <div class="dungeon-top">
+          <span class="gate-badge">
+            [ {d.gateRank} · {d.status} ]
+          </span>
+          <span class="dungeon-period">{d.period}</span>
+        </div>
+
+        <h3 class="dungeon-org">{d.organization}</h3>
+        <p class="dungeon-role">{d.role} &nbsp;·&nbsp; {d.location}</p>
+        <p class="dungeon-summary">{d.summary}</p>
+
+        <ul class="dungeon-bullets">
+          {d.achievements.map((item) => (
+            <li>{item}</li>
+          ))}
+        </ul>
+
+        <div class="chip-row">
+          {d.stack.map((tech) => (
+            <span class="sys-chip" style={`--chip-accent: ${d.accent}`}>{tech}</span>
+          ))}
+        </div>
+      </article>
+    ))}
+  </div>
+</section>
+
+<style>
+  .dungeon-timeline {
+    position: relative;
+    margin-top: 28px;
+    padding-left: 26px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  /* Glowing vertical Mana Vein line */
+  .dungeon-timeline::before {
+    content: '';
+    position: absolute;
+    left: 6px;
+    top: 10px;
+    bottom: 10px;
+    width: 2px;
+    background: linear-gradient(180deg, #f5c451 0%, #8b5cf6 52%, #38bdf8 100%);
+    box-shadow: 0 0 14px rgba(139, 92, 246, 0.55);
+  }
+
+  .dungeon-card {
+    padding: 24px 26px;
+    border-color: color-mix(in srgb, var(--gate-accent) 44%, transparent);
+  }
+
+  .dungeon-card::before {
+    border-color: var(--gate-accent);
+  }
+
+  .dungeon-card::after {
+    border-color: var(--gate-accent);
+  }
+
+  .dungeon-top {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 10px;
+  }
+
+  .gate-badge {
+    padding: 4px 10px;
+    border-radius: 4px;
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--gate-accent);
+    background: color-mix(in srgb, var(--gate-accent) 14%, transparent);
+    border: 1px solid color-mix(in srgb, var(--gate-accent) 55%, transparent);
+  }
+
+  .dungeon-period {
+    font-family: var(--font-mono);
+    font-size: 0.74rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    color: var(--text-muted);
+  }
+
+  .dungeon-org {
+    font-family: var(--font-hud);
+    font-weight: 700;
+    font-size: 1.35rem;
+    color: var(--text-hud);
+  }
+
+  .dungeon-role {
+    font-size: 0.88rem;
+    font-weight: 600;
+    color: var(--gate-accent);
+    margin-top: 3px;
+  }
+
+  .dungeon-summary {
+    margin-top: 10px;
+    font-size: 0.92rem;
+    line-height: 1.56;
+    color: var(--text-soft);
+    max-width: 78ch;
+  }
+
+  .dungeon-bullets {
+    margin-top: 12px;
+    padding-left: 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    font-size: 0.85rem;
+    line-height: 1.52;
+    color: #b8c7dc;
+    max-width: 82ch;
+  }
+
+  .chip-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+    margin-top: 16px;
+  }
+
+  @media (max-width: 640px) {
+    .dungeon-timeline {
+      padding-left: 16px;
+    }
+    .dungeon-card {
+      padding: 18px;
+    }
+  }
+</style>

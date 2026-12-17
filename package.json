@@ -1,0 +1,19 @@
+{
+  "name": "solo-leveling-portfolio",
+  "version": "1.0.0",
+  "description": "Solo Leveling S-Rank Hunter System Portfolio for Nabil Baghoughi — built with Astro, Three.js, and interactive ARISE Shadow Monarch Mode.",
+  "type": "module",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview"
+  },
+  "dependencies": {
+    "astro": "^5.7.0",
+    "three": "^0.175.0"
+  },
+  "devDependencies": {
+    "@types/three": "^0.175.0",
+    "typescript": "^5.8.0"
+  }
+}

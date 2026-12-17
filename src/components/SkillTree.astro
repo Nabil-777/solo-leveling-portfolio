@@ -1,0 +1,96 @@
+---
+import { SKILL_TREE } from '../data/hunter';
+---
+
+<section id="skills" class="section-block" aria-labelledby="skills-title">
+  <p class="section-kicker">[ SKILL TREE :: PASSIVE &amp; ACTIVE ]</p>
+  <h2 id="skills-title" class="section-heading">The System Arsenal · Technical Abilities</h2>
+  <p class="section-sub">
+    Six disciplines forged through multi-role SaaS delivery, 1337 / 42 low-level systems, and Multi-LLM AI pipelines.
+  </p>
+
+  <div class="skill-grid">
+    {SKILL_TREE.map((dom) => (
+      <article class="sys-window skill-panel" style={`--sk-accent: ${dom.accent}`}>
+        <div class="skill-top">
+          <h3>{dom.name}</h3>
+          <span class="skill-lvl">{dom.level}</span>
+        </div>
+
+        <div class="skill-mana-line" aria-hidden="true"></div>
+
+        <div class="skill-chips">
+          {dom.skills.map((s) => (
+            <span class="sys-chip" style={`--chip-accent: ${dom.accent}`}>{s}</span>
+          ))}
+        </div>
+      </article>
+    ))}
+  </div>
+</section>
+
+<style>
+  .skill-grid {
+    margin-top: 28px;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+  }
+
+  .skill-panel {
+    padding: 20px 22px;
+    border-color: color-mix(in srgb, var(--sk-accent) 44%, transparent);
+  }
+
+  .skill-panel::before,
+  .skill-panel::after {
+    border-color: var(--sk-accent);
+  }
+
+  .skill-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .skill-top h3 {
+    font-family: var(--font-hud);
+    font-weight: 700;
+    font-size: 1rem;
+    letter-spacing: 0.04em;
+    color: var(--text-hud);
+  }
+
+  .skill-lvl {
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    color: var(--sk-accent);
+  }
+
+  .skill-mana-line {
+    height: 2px;
+    margin: 12px 0 14px;
+    background: linear-gradient(90deg, var(--sk-accent), transparent);
+  }
+
+  .skill-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+  }
+
+  @media (max-width: 980px) {
+    .skill-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (max-width: 620px) {
+    .skill-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
